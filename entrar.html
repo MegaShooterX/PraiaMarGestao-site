@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Entrar · PraiaMar Gestão</title>
+    <style>
+      body {
+        font:
+          17px/1.55 system-ui,
+          sans-serif;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 1rem;
+        min-height: 100vh;
+        margin: 0;
+        padding: 1.5rem;
+        box-sizing: border-box;
+        text-align: center;
+        color: #1c1f26;
+        background: #fff;
+      }
+      p {
+        margin: 0;
+        max-width: 28rem;
+      }
+      a {
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        color: #fff;
+        background: #b84a00;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="./brand/icon-192.png" alt="" width="72" height="72" />
+    <p id="texto">Conta confirmada. Voltando para o programa…</p>
+    <a id="abrir" hidden>Abrir o PraiaMar Gestão</a>
+    <script>
+      // O login do programa do Windows passa por aqui: a conta vai do navegador para ele (apps/desktop, src/lib.rs).
+      const account = location.hash;
+      history.replaceState(null, '', location.pathname);
+      const text = document.getElementById('texto');
+      if (account.includes('access_token=')) {
+        const open = document.getElementById('abrir');
+        open.href = 'praiamar-gestao://entrar' + account;
+        open.hidden = false;
+        location.href = open.href;
+        setTimeout(() => {
+          text.textContent =
+            'Conta confirmada. Se o programa não abriu, toque no botão. Depois, pode fechar esta página.';
+        }, 2500);
+      } else {
+        text.textContent = 'Não foi possível entrar. Volte ao programa e tente de novo.';
+      }
+    </script>
+  </body>
+</html>
